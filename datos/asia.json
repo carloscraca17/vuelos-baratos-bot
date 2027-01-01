@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T18:45:06Z",
+ "at": "2027-01-01T19:09:07Z",
  "region": "Asia",
  "objetivo": 1000,
  "cerca": 1200,
@@ -7,9 +7,11 @@
   {
    "origen": "São Paulo",
    "destino": "Seúl",
+   "cod_origen": "SAO",
+   "cod_destino": "SEL",
    "vuelta_desde": "",
-   "ida": "2027-10-04",
-   "vuelta": "2027-10-25",
+   "ida": "2027-08-10",
+   "vuelta": "2027-08-31",
    "dias": 21,
    "total": 1309,
    "pasaje": 1029,
@@ -18,11 +20,13 @@
    "aerolinea": "UA",
    "escalas": 2,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/SAO0410SEL25101?t=NH18226884001822907100002925GRUORDHNDGMP18244941001824629400002975GMPHNDIADGRU_0d8725a8701c32349fabde61f1802436_84124&search_date=26122026&expected_price_uuid=01a2b243-787f-8040-6091-35c02d186fd0&static_fare_key=TY%7CP1%7CH0%7CL1_2_46%7CCH0%7CR0%7CTBC1&itinerary_key=UqdZYGaKqID6oCffYC0Qhg&expected_price_source=share&expected_price_currency=usd&exp"
+   "link": "https://www.aviasales.com/search/SAO1008SEL31081"
   },
   {
    "origen": "São Paulo",
    "destino": "Seúl",
+   "cod_origen": "SAO",
+   "cod_destino": "SEL",
    "vuelta_desde": "",
    "ida": "2027-09-28",
    "vuelta": "2027-10-18",
@@ -34,11 +38,13 @@
    "aerolinea": "UA",
    "escalas": 2,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/SAO2809SEL18101?t=NH18221670001822342800002210GRUIADHNDGMP18238893001824024600002975GMPHNDIADGRU_4e85b484cbfe70acec8f9ce87b9f19c7_85780&search_date=27122026&expected_price_uuid=01a2b768-928d-8040-acb9-9a1e318d267c&static_fare_key=TY%7CP1%7CH1%7CL1_2_46%7CCH0%7CR0%7CTBC1&itinerary_key=JPv6ji9BKfGsnC3kP_uDqg&expected_price_source=share&expected_price_currency=usd&exp"
+   "link": "https://www.aviasales.com/search/SAO2809SEL18101"
   },
   {
    "origen": "São Paulo",
    "destino": "Bangkok",
+   "cod_origen": "SAO",
+   "cod_destino": "BKK",
    "vuelta_desde": "",
    "ida": "2027-05-05",
    "vuelta": "2027-05-25",
@@ -50,11 +56,13 @@
    "aerolinea": "AA",
    "escalas": 2,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/SAO0505BKK25051?t=JL18095589001809755400002675GRUDFWHNDBKK18112812001811400900002595BKKHNDJFKGRU_3cded60017a2a20e04eb4d60e81ccb87_96255&search_date=28122026&expected_price_uuid=01a2ba4a-b795-8030-20b5-a3a74b2e57ec&static_fare_key=TY%7CP0%7CH1%7CL1_2_0%7CCH0%7CR0%7CTBC1&itinerary_key=KD5vFqxXJfjN6EXPNIFx4w&expected_price_source=share&expected_price_currency=usd&expe"
+   "link": "https://www.aviasales.com/search/SAO0505BKK25051"
   },
   {
    "origen": "São Paulo",
    "destino": "Bangkok",
+   "cod_origen": "SAO",
+   "cod_destino": "BKK",
    "vuelta_desde": "",
    "ida": "2027-02-25",
    "vuelta": "2027-03-25",
@@ -66,11 +74,13 @@
    "aerolinea": "AA",
    "escalas": 2,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/SAO2502BKK25031?t=JL18035964001803791100002645GRUJFKHNDBKK18059613001806050100002080BKKNRTDFWGRU_a8ded3570286a1f008cb585e6df4d0f3_96737&search_date=27122026&expected_price_uuid=01a2b522-efb7-8040-627d-cd233f069b16&static_fare_key=TY%7CP1%7CH1%7CL1_2_0%7CCH0%7CR0%7CTBC1&itinerary_key=QY8-fi4kKgHRbbcPcru1Pw&expected_price_source=share&expected_price_currency=usd&expe"
+   "link": "https://www.aviasales.com/search/SAO2502BKK25031"
   },
   {
    "origen": "São Paulo",
    "destino": "Bangkok",
+   "cod_origen": "SAO",
+   "cod_destino": "BKK",
    "vuelta_desde": "",
    "ida": "2027-01-26",
    "vuelta": "2027-02-15",
@@ -82,7 +92,7 @@
    "aerolinea": "LATAM",
    "escalas": 2,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/SAO2601BKK15021?t=LA18009858001801179600002630GRUFCOAUHBKK18027141001802808900002180BKKTFUBRUGRU_a5b1838914b39f6b864b9dfec20fc8ae_100674&search_date=01012027&expected_price_uuid=01a2cfc5-6bbf-8040-247e-2b3a4e087cb9&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=77DjDNqbnfJe9iXkVMTukA&expected_price_source=share&expected_price_currency=usd&expecte"
+   "link": "https://www.aviasales.com/search/SAO2601BKK15021"
   }
  ],
  "historial": [

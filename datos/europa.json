@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T18:38:12Z",
+ "at": "2027-01-01T18:57:35Z",
  "region": "Europa",
  "objetivo": 434,
  "cerca": 520,
@@ -7,6 +7,8 @@
   {
    "origen": "Buenos Aires",
    "destino": "Madrid",
+   "cod_origen": "BUE",
+   "cod_destino": "MAD",
    "vuelta_desde": "",
    "ida": "2027-04-05",
    "vuelta": "2027-04-29",
@@ -18,11 +20,13 @@
    "aerolinea": "Avianca",
    "escalas": 1,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/BUE0504MAD29041?t=AV18069090001806991800001080EZEBOGMAD18089862001809044700001275MADBOGEZE_ba266d964cfcbfea73648283eee2a83d_69910&search_date=01012027&expected_price_uuid=01a2d233-fd26-8040-22c0-0d59b00efb5b&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH1%7CR0%7CTBC0&itinerary_key=dvXjQf6ICCTfSSKVSWNfXA&expected_price_source=share&expected_price_currency=usd&expected_price"
+   "link": "https://www.aviasales.com/search/BUE0504MAD29041"
   },
   {
    "origen": "Buenos Aires",
    "destino": "Madrid",
+   "cod_origen": "BUE",
+   "cod_destino": "MAD",
    "vuelta_desde": "",
    "ida": "2027-05-04",
    "vuelta": "2027-06-01",
@@ -34,11 +38,13 @@
    "aerolinea": "Avianca",
    "escalas": 1,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/BUE0405MAD01061?t=AV18094146001809507900001255EZEBOGMAD18118479001811914800001415MADBOGAEP_53ca6b7278d543ab3ea31d04e94a8e7f_68348&search_date=29122026&expected_price_uuid=01a2c1ec-4dba-8040-2056-81b0f1945285&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH1%7CR0%7CTBC0&itinerary_key=CAlPUF7cybX7L_0UCy5Axg&expected_price_source=share&expected_price_currency=usd&expected_price"
+   "link": "https://www.aviasales.com/search/BUE0405MAD01061"
   },
   {
    "origen": "Buenos Aires",
    "destino": "Roma",
+   "cod_origen": "BUE",
+   "cod_destino": "ROM",
    "vuelta_desde": "",
    "ida": "2027-04-06",
    "vuelta": "2027-04-27",
@@ -50,11 +56,13 @@
    "aerolinea": "Ethiopian",
    "escalas": 2,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/BUE0604ROM27041?t=ET18070485001807163100001610EZEGRUADDFCO18088668001808943900001585FCOADDGRUEZE_42c9e5e4bc072c36017c988e48d738e1_70503&search_date=01012027&expected_price_uuid=01a2d16b-ba43-8040-65cc-f21ff626ab05&static_fare_key=TY%7CP1%7CH1%7CL1_2_46%7CCH0%7CR0%7CTBC1&itinerary_key=GLs1TbR4NJhy7fxcLFvG9A&expected_price_source=share&expected_price_currency=usd&exp"
+   "link": "https://www.aviasales.com/search/BUE0604ROM27041"
   },
   {
    "origen": "Buenos Aires",
    "destino": "Madrid",
+   "cod_origen": "BUE",
+   "cod_destino": "MAD",
    "vuelta_desde": "",
    "ida": "2027-05-19",
    "vuelta": "2027-06-09",
@@ -66,11 +74,13 @@
    "aerolinea": "Avianca",
    "escalas": 1,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/BUE1905MAD09061?t=AV18107454001810858800001590EZEBOGMAD18125616001812606000001040MADBOGEZE_2b594556b544820daf58f9607327096d_70511&search_date=01012027&expected_price_uuid=01a2cfa5-64e5-8040-2ee9-2ff979f70ced&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH1%7CR0%7CTBC0&itinerary_key=GKEbvnUNwIOXNnvY-DN5-g&expected_price_source=share&expected_price_currency=usd&expected_price"
+   "link": "https://www.aviasales.com/search/BUE1905MAD09061"
   },
   {
    "origen": "Buenos Aires",
    "destino": "Roma",
+   "cod_origen": "BUE",
+   "cod_destino": "ROM",
    "vuelta_desde": "",
    "ida": "2027-03-18",
    "vuelta": "2027-04-13",
@@ -82,7 +92,7 @@
    "aerolinea": "Ethiopian",
    "escalas": 2,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/BUE1803ROM13041?t=ET18054054001805517300001625EZEGRUADDFCO18076572001807734300001585FCOADDGRUEZE_5b8b42be5444c61c61f4b47bf8add53b_70517&search_date=31122026&expected_price_uuid=01a2ce59-984f-8040-6eae-4ee3c949dc6c&static_fare_key=TY%7CP0%7CH1%7CL1_2_46%7CCH0%7CR0%7CTBC1&itinerary_key=OY2x2IDU-2hpy5fSnX5lkg&expected_price_source=share&expected_price_currency=usd&exp"
+   "link": "https://www.aviasales.com/search/BUE1803ROM13041"
   }
  ],
  "historial": [
