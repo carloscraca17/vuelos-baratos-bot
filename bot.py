@@ -80,7 +80,16 @@ ASIA = {
     # India, Sri Lanka, Maldivas, Nepal
     "DEL", "BOM", "BLR", "MAA", "GOI", "CMB", "MLE", "KTM",
 }
-REGIONES = {"europa": EUROPA, "asia": ASIA}
+# Brasil: nordeste + Florianópolis + Río (viajes cortos, 5 a 10 días).
+BRASIL = {"REC", "MCZ", "NAT", "FOR", "JJD", "JPA", "FLN", "RIO"}
+REGIONES = {"europa": EUROPA, "asia": ASIA, "brasil": BRASIL}
+
+
+def umbrales(cfg: dict, dest: str) -> tuple[float, float]:
+    """(golazo, cerca) del destino: por_destino si existe, si no los de la región."""
+    o = cfg["objetivo"]
+    d = o.get("por_destino", {}).get(dest)
+    return (d[0], d[1]) if d else (o["precio_golazo_usd"], o["precio_cerca_usd"])
 
 
 def region_destinos(cfg: dict) -> set:
@@ -110,6 +119,8 @@ NOMBRES = {
     "HKG": "Hong Kong", "TPE": "Taipéi", "BKK": "Bangkok", "HKT": "Phuket", "SIN": "Singapur",
     "KUL": "Kuala Lumpur", "DPS": "Bali", "CGK": "Yakarta", "MNL": "Manila", "SGN": "Ho Chi Minh",
     "HAN": "Hanói", "DEL": "Delhi", "BOM": "Bombay", "CMB": "Colombo", "MLE": "Malé", "KTM": "Katmandú",
+    "REC": "Recife", "MCZ": "Maceió", "NAT": "Natal", "FOR": "Fortaleza", "JJD": "Jericoacoara",
+    "JPA": "João Pessoa", "FLN": "Florianópolis",
 }
 
 # Hook para tests offline: si se setea, reemplaza las llamadas HTTP.
@@ -449,8 +460,10 @@ def semillas(cfg: dict, estado: dict, n: int) -> list[Tarifa]:
             for d, ida in elegidos]
 
 
-def item_resumen(t: Tarifa) -> dict:
+def item_resumen(t: Tarifa, cfg: dict) -> dict:
+    g, c = umbrales(cfg, t.destino)
     return {
+        "objetivo": g, "cerca": c,
         "origen": nombre(t.origen), "destino": nombre(t.destino),
         "cod_origen": t.origen, "cod_destino": t.destino,
         "vuelta_desde": nombre(t.destino_vuelta) if t.destino_vuelta else "",
@@ -477,7 +490,7 @@ def escribir_resumen(cfg: dict, ranking: list[Tarifa], estado: dict, ahora: dt.d
         "region": region_nombre(cfg),
         "objetivo": cfg["objetivo"]["precio_golazo_usd"],
         "cerca": cfg["objetivo"]["precio_cerca_usd"],
-        "top": [item_resumen(t) for t in ranking[:5]],
+        "top": [item_resumen(t, cfg) for t in ranking[:5]],
         "historial": [{"d": d, "usd": hist[d]} for d in sorted(hist)[-30:]],
     }
     carpeta = DATOS_PATH
@@ -610,16 +623,23 @@ def correr(cfg: dict, dry: bool, forzar_resumen: bool) -> list[Tarifa]:
     ranking = afinar_posicionamiento(ranking, cfg, tp_token)
 
     golazo = cfg["objetivo"]["precio_golazo_usd"]
-    cerca = cfg["objetivo"]["precio_cerca_usd"]
     ahora = dt.datetime.now(dt.timezone.utc)
+    por_destino = bool(cfg["objetivo"].get("por_destino"))
+    if por_destino:   # cada destino tiene su objetivo: ordena por qué tan cerca está de él
+        ranking = sorted(ranking, key=lambda t: t.total / umbrales(cfg, t.destino)[0])
 
     for t in ranking:
-        if t.total > cerca:
+        g, c = umbrales(cfg, t.destino)
+        if t.total > c:
+            if por_destino:
+                continue
             break
         if not debe_alertar(t, estado):
             continue
         texto_golazo = cfg["objetivo"].get("texto_golazo", "¡GOLAZO! Igual o mejor que el objetivo de USD 434")
-        etiqueta = f"🚨🚨 <b>{texto_golazo}</b>\n" if t.total <= golazo \
+        if por_destino:
+            texto_golazo = f"¡GOLAZO! {nombre(t.destino)} por USD {g:.0f} o menos"
+        etiqueta = f"🚨🚨 <b>{texto_golazo}</b>\n" if t.total <= g \
             else f"👀 <b>{region_nombre(cfg)}: está cerca del objetivo</b>\n"
         telegram(formato(t, etiqueta), dry)
         estado["alertas"][t.clave] = {"total": t.total, "fecha": ahora.isoformat(timespec="minutes")}
@@ -630,7 +650,8 @@ def correr(cfg: dict, dry: bool, forzar_resumen: bool) -> list[Tarifa]:
         top = ranking[:5]
         if top:
             cuerpo = "\n\n".join(formato(t, f"{i}. ") for i, t in enumerate(top, 1))
-            telegram(f"🗓 <b>Resumen diario — top 5 {region_nombre(cfg)} 2027</b>\nObjetivo: USD {golazo}\n\n{cuerpo}", dry)
+            obj = "objetivo según destino" if por_destino else f"Objetivo: USD {golazo}"
+            telegram(f"🗓 <b>Resumen diario — top 5 {region_nombre(cfg)} 2027</b>\n{obj}\n\n{cuerpo}", dry)
         else:
             telegram(f"🗓 Resumen diario: hoy no aparecieron tarifas a {region_nombre(cfg)} que cumplan los filtros.", dry)
         estado["ultimo_resumen"] = hoy

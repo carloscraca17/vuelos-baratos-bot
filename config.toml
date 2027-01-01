@@ -58,7 +58,7 @@ prohibidas = ["JFK","EWR","LGA","IAD","DCA","ATL","MIA","FLL","MCO","ORD","DFW",
 # Verificación con Google Flights (SerpApi). Plan gratis = pocas búsquedas por mes.
 usar = true
 max_busquedas_por_corrida = 1
-max_busquedas_por_mes = 150        # el plan gratis tiene 250/mes: 150 Europa + 90 Asia
+max_busquedas_por_mes = 120        # plan gratis 250/mes: 120 Europa + 70 Asia + 50 Brasil
 solo_si_precio_menor_a_usd = 600   # solo verifica candidatos baratos
 
 [open_jaw]

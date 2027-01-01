@@ -53,7 +53,7 @@ prohibidas = ["JFK","EWR","LGA","IAD","DCA","ATL","MIA","FLL","MCO","ORD","DFW",
 [serpapi]
 usar = true
 max_busquedas_por_corrida = 1
-max_busquedas_por_mes = 90
+max_busquedas_por_mes = 70
 solo_si_precio_menor_a_usd = 1150
 
 [open_jaw]

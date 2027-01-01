@@ -1,0 +1,66 @@
+# ============================================================
+#  Bot de vuelos a BRASIL — nordeste + Florianópolis + Río
+#  Viajes cortos: 5 a 10 días, ida y vuelta desde Buenos Aires.
+#  Cada destino tiene su propio objetivo (según las promos de los últimos años).
+# ============================================================
+
+[region]
+clave = "brasil"
+nombre = "Brasil"
+estado = "estado_brasil.json"
+
+[objetivo]
+precio_golazo_usd = 330        # valor general (se usa si un destino no tiene el suyo)
+precio_cerca_usd  = 450
+techo_barrido_usd = 900
+moneda = "usd"
+
+[objetivo.por_destino]
+# destino = [golazo, cerca]  (USD ida y vuelta, total desde Buenos Aires)
+REC = [330, 400]   # Recife / Porto de Galinhas
+MCZ = [330, 400]   # Maceió / Maragogi
+NAT = [330, 400]   # Natal / Pipa
+FOR = [330, 400]   # Fortaleza
+JPA = [330, 400]   # João Pessoa
+JJD = [380, 450]   # Jericoacoara (menos vuelos: objetivo estimado)
+RIO = [230, 280]   # Río de Janeiro
+FLN = [220, 270]   # Florianópolis
+
+[fechas]
+meses = ["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06",
+         "2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"]
+estadia_min_dias = 5
+estadia_max_dias = 10
+
+[origenes]
+BUE = 0
+
+[rutas_fijas]
+origenes = ["BUE"]
+destinos = ["REC", "MCZ", "NAT", "FOR", "JJD", "JPA", "FLN", "RIO"]
+
+[destinos]
+excluir = []
+
+[equipaje]
+sumar_si_no_hay_valija_usd = 0
+valijas_despachadas = 1
+
+[escalas]
+prohibidas = ["JFK","EWR","LGA","IAD","DCA","ATL","MIA","FLL","MCO","ORD","DFW","IAH","LAX","SFO",
+              "BOS","CLT","PHL","DTW","MSP","SEA","DEN","PHX","LAS","SLC","YYZ","YUL","YVR","YYC",
+              "LGW","MAN","STN","LTN","EDI","DUB","SYD","MEL"]
+
+[serpapi]
+usar = true
+max_busquedas_por_corrida = 1
+max_busquedas_por_mes = 50         # plan gratis 250/mes: 120 Europa + 70 Asia + 50 Brasil
+solo_si_precio_menor_a_usd = 450
+
+[open_jaw]
+usar = false
+pares = []
+max_busquedas_por_corrida = 0
+
+[telegram]
+resumen_diario_hora_utc = 12
