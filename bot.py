@@ -452,13 +452,15 @@ def semillas(cfg: dict, estado: dict, n: int) -> list[Tarifa]:
 def item_resumen(t: Tarifa) -> dict:
     return {
         "origen": nombre(t.origen), "destino": nombre(t.destino),
+        "cod_origen": t.origen, "cod_destino": t.destino,
         "vuelta_desde": nombre(t.destino_vuelta) if t.destino_vuelta else "",
         "ida": t.ida, "vuelta": t.vuelta, "dias": t.dias,
         "total": round(t.total), "pasaje": round(t.precio),
         "tramo": round(t.posic_usd) if t.origen != "BUE" else 0,
         "tramo_estimado": t.posic_info == "estimado",
         "aerolinea": aerolinea(t.aerolinea), "escalas": t.escalas,
-        "verificado": t.fuente.startswith("google"), "link": t.link[:400],
+        "verificado": t.fuente.startswith("google"),
+        "link": (t.link.split("?")[0] if "aviasales.com/search/" in t.link else t.link)[:400],
     }
 
 
