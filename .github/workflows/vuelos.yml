@@ -1,4 +1,4 @@
-name: Bot vuelos Europa + Asia
+name: Bot vuelos Europa + Asia + Brasil
 
 on:
   schedule:
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   buscar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
@@ -57,6 +57,20 @@ jobs:
             python bot.py --config config_asia.toml --resumen
           else
             python bot.py --config config_asia.toml
+          fi
+
+      - name: Buscar vuelos Brasil
+        if: always()
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event.inputs.resumen }}" = "true" ]; then
+            python bot.py --config config_brasil.toml --resumen
+          else
+            python bot.py --config config_brasil.toml
           fi
 
       - name: Guardar estado
