@@ -1,0 +1,14 @@
+{
+ "alertas": {},
+ "historial": {
+  "2027-01-01": 833
+ },
+ "semilla_idx": 1,
+ "serpapi_uso": {
+  "2027-01": 2
+ },
+ "ultimo_resumen": "2027-01-01",
+ "verificadas": {
+  "BUE-OPO-2027-01-20-2027-02-13": "2027-01"
+ }
+}
