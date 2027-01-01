@@ -1,0 +1,67 @@
+# ============================================================
+#  Bot de vuelos a ASIA — configuración
+#  Objetivo: ida y vuelta a Asia por USD 1.000 o menos (total desde Buenos Aires)
+#  Sin escalas en EE.UU./Canadá/Australia
+# ============================================================
+
+[region]
+clave = "asia"
+nombre = "Asia"
+estado = "estado_asia.json"
+
+[objetivo]
+precio_golazo_usd = 1000       # alerta fuerte
+precio_cerca_usd  = 1200       # alerta "ojo, está cerca"
+techo_barrido_usd = 2500       # el resumen diario muestra lo más barato hasta este tope
+texto_golazo = "¡GOLAZO ASIA! Ida y vuelta por USD 1.000 o menos"
+moneda = "usd"
+
+[fechas]
+# Todo 2027.
+meses = ["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06",
+         "2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"]
+estadia_min_dias = 20
+estadia_max_dias = 28
+
+[origenes]
+# Costo estimado de posicionamiento ida y vuelta desde Buenos Aires (USD).
+BUE = 0
+SAO = 280
+RIO = 300
+SCL = 250     # ojo: revisar si hace falta visa para Chile
+
+[rutas_fijas]
+# Rutas que se revisan SIEMPRE, mes por mes.
+origenes = ["BUE", "SAO"]
+destinos = ["BKK", "TYO", "SHA", "BJS", "HKG", "SEL", "SIN", "KUL", "DPS"]
+
+[destinos]
+# Nada excluido por ahora. Revisar visas antes de comprar (China, Japón, Corea K-ETA, etc.).
+excluir = []
+
+[equipaje]
+sumar_si_no_hay_valija_usd = 0
+valijas_despachadas = 1
+
+[escalas]
+# Sin escalas en EE.UU., Canadá, Reino Unido, Irlanda ni Australia (visas complicadas).
+# Excepción: Londres-Heathrow (LHR) en tránsito sin salir del aeropuerto.
+prohibidas = ["JFK","EWR","LGA","IAD","DCA","ATL","MIA","FLL","MCO","ORD","DFW","IAH","LAX","SFO",
+              "BOS","CLT","PHL","DTW","MSP","SEA","DEN","PHX","LAS","SLC","YYZ","YUL","YVR","YYC",
+              "LGW","MAN","STN","LTN","EDI","DUB","SYD","MEL","AKL"]
+
+[serpapi]
+usar = true
+max_busquedas_por_corrida = 1
+max_busquedas_por_mes = 90
+solo_si_precio_menor_a_usd = 1150
+
+[open_jaw]
+# Multidestino Asia: entrar por una ciudad y volver desde otra.
+usar = true
+pares = [["TYO","BKK"], ["BKK","TYO"], ["TYO","SEL"], ["SHA","BKK"], ["HKG","BKK"],
+         ["BKK","SIN"], ["SIN","BKK"], ["KUL","BKK"]]
+max_busquedas_por_corrida = 1
+
+[telegram]
+resumen_diario_hora_utc = 12

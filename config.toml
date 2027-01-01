@@ -1,0 +1,72 @@
+# ============================================================
+#  Bot de vuelos a Europa — configuración
+#  Objetivo: igualar o mejorar USD 433,60 ida y vuelta
+#  (Ethiopian/TAP BUE-GRU-OPO, feb-mar 2026, comprado nov 2025)
+# ============================================================
+
+[region]
+clave = "europa"
+nombre = "Europa"
+estado = "estado.json"
+
+[objetivo]
+precio_golazo_usd = 434        # alerta fuerte: igual o mejor que el boleto de referencia
+precio_cerca_usd  = 520        # alerta "ojo, está cerca"
+techo_barrido_usd = 1500       # el resumen diario muestra lo más barato hasta este tope
+moneda = "usd"
+
+[fechas]
+# Meses a barrer (salida). Formato AAAA-MM.
+meses = ["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06",
+         "2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"]
+estadia_min_dias = 20
+estadia_max_dias = 28
+
+[origenes]
+# Código de ciudad -> costo estimado de posicionamiento ida y vuelta desde Buenos Aires (USD).
+# El bot compara siempre el TOTAL puerta a puerta desde Buenos Aires.
+BUE = 0
+SAO = 280
+RIO = 300
+SCL = 250     # ojo: revisar si hace falta visa para Chile
+MVD = 120     # Montevideo (Buquebus/vuelo)
+
+[rutas_fijas]
+# Rutas que se revisan SIEMPRE, mes por mes (además del barrido "a cualquier lado").
+origenes = ["BUE", "SAO"]
+destinos = ["OPO", "LIS", "MAD", "BCN", "ROM", "MIL", "PAR", "FRA"]
+
+[destinos]
+# Ciudades europeas excluidas (visa difícil).
+excluir = ["LON", "MAN", "EDI", "BHX", "GLA", "DUB", "BEG", "KIV", "MOW", "LED"]
+
+[equipaje]
+# Muchas tarifas baratas no incluyen valija despachada. Si una tarifa no confirma
+# valija, el bot le suma este monto estimado para comparar en igualdad de condiciones.
+sumar_si_no_hay_valija_usd = 0     # ponelo en 70-100 si querés ser conservador
+valijas_despachadas = 1
+
+[escalas]
+# Aeropuertos de escala prohibidos (EE.UU., Canadá, Reino Unido, Australia, Irlanda).
+# Londres-Heathrow (LHR) SÍ se permite, solo en tránsito sin salir del aeropuerto
+# (vuelos de British Airways). Nunca cambiar de aeropuerto.
+prohibidas = ["JFK","EWR","LGA","IAD","DCA","ATL","MIA","FLL","MCO","ORD","DFW","IAH","LAX","SFO",
+              "BOS","CLT","PHL","DTW","MSP","SEA","DEN","PHX","LAS","SLC","YYZ","YUL","YVR","YYC",
+              "LGW","MAN","STN","LTN","EDI","DUB","SYD","MEL"]
+
+[serpapi]
+# Verificación con Google Flights (SerpApi). Plan gratis = pocas búsquedas por mes.
+usar = true
+max_busquedas_por_corrida = 1
+max_busquedas_por_mes = 150        # el plan gratis tiene 250/mes: 150 Europa + 90 Asia
+solo_si_precio_menor_a_usd = 600   # solo verifica candidatos baratos
+
+[open_jaw]
+# Multidestino: entrar por una ciudad y volver desde otra (lo verifica SerpApi).
+usar = true
+pares = [["MAD","LIS"], ["LIS","MAD"], ["OPO","MAD"], ["MAD","BCN"], ["BCN","MAD"],
+         ["ROM","MIL"], ["MIL","ROM"], ["PAR","AMS"], ["FRA","MUC"]]
+max_busquedas_por_corrida = 1
+
+[telegram]
+resumen_diario_hora_utc = 12       # una vez por día manda el top 5 aunque no haya golazo
