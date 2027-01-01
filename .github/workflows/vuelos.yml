@@ -1,0 +1,69 @@
+name: Bot vuelos Europa + Asia
+
+on:
+  schedule:
+    # Cada 6 horas (UTC). GitHub puede demorar unos minutos.
+    - cron: "17 0,6,12,18 * * *"
+  workflow_dispatch:
+    inputs:
+      resumen:
+        description: "Forzar resumen top 5"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # para guardar estado.json (evita alertas repetidas)
+
+concurrency:
+  group: bot-vuelos
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests offline
+        run: python -m unittest test_bot.py
+
+      - name: Buscar vuelos Europa
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event.inputs.resumen }}" = "true" ]; then
+            python bot.py --resumen
+          else
+            python bot.py
+          fi
+
+      - name: Buscar vuelos Asia
+        if: always()
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event.inputs.resumen }}" = "true" ]; then
+            python bot.py --config config_asia.toml --resumen
+          else
+            python bot.py --config config_asia.toml
+          fi
+
+      - name: Guardar estado
+        if: always()
+        run: |
+          git config user.name "bot-vuelos"
+          git config user.email "bot-vuelos@users.noreply.github.com"
+          git add estado*.json datos/ || true
+          git diff --cached --quiet || git commit -m "estado: $(date -u +%F\ %H:%M)"
+          git push
