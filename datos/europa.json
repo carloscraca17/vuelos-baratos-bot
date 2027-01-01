@@ -1,28 +1,12 @@
 {
- "at": "2027-01-01T18:57:35Z",
+ "at": "2027-01-01T22:36:21Z",
  "region": "Europa",
  "objetivo": 434,
  "cerca": 520,
  "top": [
   {
-   "origen": "Buenos Aires",
-   "destino": "Madrid",
-   "cod_origen": "BUE",
-   "cod_destino": "MAD",
-   "vuelta_desde": "",
-   "ida": "2027-04-05",
-   "vuelta": "2027-04-29",
-   "dias": 24,
-   "total": 833,
-   "pasaje": 833,
-   "tramo": 0,
-   "tramo_estimado": false,
-   "aerolinea": "Avianca",
-   "escalas": 1,
-   "verificado": false,
-   "link": "https://www.aviasales.com/search/BUE0504MAD29041"
-  },
-  {
+   "objetivo": 434,
+   "cerca": 520,
    "origen": "Buenos Aires",
    "destino": "Madrid",
    "cod_origen": "BUE",
@@ -41,6 +25,8 @@
    "link": "https://www.aviasales.com/search/BUE0405MAD01061"
   },
   {
+   "objetivo": 434,
+   "cerca": 520,
    "origen": "Buenos Aires",
    "destino": "Roma",
    "cod_origen": "BUE",
@@ -59,6 +45,8 @@
    "link": "https://www.aviasales.com/search/BUE0604ROM27041"
   },
   {
+   "objetivo": 434,
+   "cerca": 520,
    "origen": "Buenos Aires",
    "destino": "Madrid",
    "cod_origen": "BUE",
@@ -77,6 +65,8 @@
    "link": "https://www.aviasales.com/search/BUE1905MAD09061"
   },
   {
+   "objetivo": 434,
+   "cerca": 520,
    "origen": "Buenos Aires",
    "destino": "Roma",
    "cod_origen": "BUE",
@@ -93,6 +83,26 @@
    "escalas": 2,
    "verificado": false,
    "link": "https://www.aviasales.com/search/BUE1803ROM13041"
+  },
+  {
+   "objetivo": 434,
+   "cerca": 520,
+   "origen": "Buenos Aires",
+   "destino": "Madrid",
+   "cod_origen": "BUE",
+   "cod_destino": "MAD",
+   "vuelta_desde": "",
+   "ida": "2027-03-11",
+   "vuelta": "2027-03-31",
+   "dias": 20,
+   "total": 879,
+   "pasaje": 879,
+   "tramo": 0,
+   "tramo_estimado": false,
+   "aerolinea": "LATAM",
+   "escalas": 1,
+   "verificado": false,
+   "link": "https://www.aviasales.com/search/BUE1103MAD31031"
   }
  ],
  "historial": [

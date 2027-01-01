@@ -1,10 +1,12 @@
 {
- "at": "2027-01-01T19:09:07Z",
+ "at": "2027-01-01T22:39:32Z",
  "region": "Asia",
  "objetivo": 1000,
  "cerca": 1200,
  "top": [
   {
+   "objetivo": 1000,
+   "cerca": 1200,
    "origen": "São Paulo",
    "destino": "Seúl",
    "cod_origen": "SAO",
@@ -23,24 +25,28 @@
    "link": "https://www.aviasales.com/search/SAO1008SEL31081"
   },
   {
+   "objetivo": 1000,
+   "cerca": 1200,
    "origen": "São Paulo",
    "destino": "Seúl",
    "cod_origen": "SAO",
    "cod_destino": "SEL",
    "vuelta_desde": "",
-   "ida": "2027-09-28",
-   "vuelta": "2027-10-18",
-   "dias": 20,
-   "total": 1329,
-   "pasaje": 1049,
+   "ida": "2027-10-04",
+   "vuelta": "2027-10-25",
+   "dias": 21,
+   "total": 1309,
+   "pasaje": 1029,
    "tramo": 280,
    "tramo_estimado": true,
    "aerolinea": "UA",
    "escalas": 2,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/SAO2809SEL18101"
+   "link": "https://www.aviasales.com/search/SAO0410SEL25101"
   },
   {
+   "objetivo": 1000,
+   "cerca": 1200,
    "origen": "São Paulo",
    "destino": "Bangkok",
    "cod_origen": "SAO",
@@ -59,6 +65,8 @@
    "link": "https://www.aviasales.com/search/SAO0505BKK25051"
   },
   {
+   "objetivo": 1000,
+   "cerca": 1200,
    "origen": "São Paulo",
    "destino": "Bangkok",
    "cod_origen": "SAO",
@@ -77,6 +85,8 @@
    "link": "https://www.aviasales.com/search/SAO2502BKK25031"
   },
   {
+   "objetivo": 1000,
+   "cerca": 1200,
    "origen": "São Paulo",
    "destino": "Bangkok",
    "cod_origen": "SAO",
