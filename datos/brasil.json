@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T22:40:39Z",
+ "at": "2027-01-02T06:52:35Z",
  "region": "Brasil",
  "objetivo": 330,
  "cerca": 450,
@@ -12,17 +12,17 @@
    "cod_origen": "BUE",
    "cod_destino": "FLN",
    "vuelta_desde": "",
-   "ida": "2027-03-08",
+   "ida": "2027-03-06",
    "vuelta": "2027-03-15",
-   "dias": 7,
-   "total": 224,
-   "pasaje": 224,
+   "dias": 9,
+   "total": 215,
+   "pasaje": 215,
    "tramo": 0,
    "tramo_estimado": false,
    "aerolinea": "JetSMART",
    "escalas": 0,
    "verificado": false,
-   "link": "https://www.aviasales.com/search/BUE0803FLN15031"
+   "link": "https://www.aviasales.com/search/BUE0603FLN15031"
   },
   {
    "objetivo": 220,
@@ -109,6 +109,10 @@
   {
    "d": "2027-01-01",
    "usd": 224
+  },
+  {
+   "d": "2027-01-02",
+   "usd": 215
   }
  ]
 }
